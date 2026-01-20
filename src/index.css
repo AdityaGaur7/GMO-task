@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  --primary-color: #f43f5e;
+  /* Rose 500 */
+  --primary-hover: #e11d48;
+  /* Rose 600 */
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  --surface-card: rgba(255, 255, 255, 0.95);
+  --surface-glass: rgba(255, 255, 255, 0.7);
+  --text-color: #1e293b;
+  --text-secondary: #64748b;
+  --border-radius: 16px;
+  --accent-gradient: linear-gradient(90deg, #f43f5e 0%, #a855f7 100%);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism Card support */
+.card {
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* App Header Styling */
+.app-header {
+  text-align: center;
+  padding: 4rem 1rem;
+  margin-bottom: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.app-title {
+  font-size: 4rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  background: linear-gradient(to right, #ffffff, #fecdd3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.app-subtitle {
+  color: #fda4af;
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+/* PrimeReact Table Overrides */
+.p-datatable {
+  font-family: var(--font-family);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.p-datatable .p-datatable-header {
+  background: transparent;
+  border: none;
+  padding: 1rem 0;
+}
+
+.p-datatable .p-datatable-thead>tr>th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  padding: 1.25rem 1rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.p-datatable .p-datatable-tbody>tr {
+  background: white;
+  transition: all 0.2s;
+}
+
+.p-datatable .p-datatable-tbody>tr:hover {
+  background: #fff1f2 !important;
+  /* Rose 50 */
+  transform: scale(1.001);
+  z-index: 10;
+  position: relative;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.p-datatable .p-datatable-tbody>tr.p-highlight {
+  background: #ffe4e6 !important;
+  /* Rose 100 */
+  color: #881337;
+}
+
+.p-datatable .p-datatable-tbody>tr>td {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  font-weight: 500;
+}
+
+/* Checkbox Customization */
+.p-checkbox .p-checkbox-box {
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.p-checkbox .p-checkbox-box.p-highlight {
+  background: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+/* Force Check Icon Color */
+.p-checkbox .p-checkbox-box.p-highlight .p-checkbox-icon {
+  color: #ffffff !important;
+  font-weight: bold;
+}
+
+.p-checkbox .p-checkbox-box:not(.p-disabled):not(.p-highlight):hover {
+  border-color: var(--primary-color);
+}
+
+.p-checkbox .p-checkbox-box.p-focus {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary-color);
+}
+
+/* Pagination */
+.p-paginator {
+  border-top: 1px solid #e2e8f0;
+  background: white;
+  padding: 1.5rem;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  background: var(--primary-color);
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.4);
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page {
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page:hover {
+  background: #f1f5f9;
+}
+
+/* Banner Component */
+.pending-banner {
+  background: linear-gradient(90deg, #ec4899 0%, #8b5cf6 100%);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Inputs & Buttons */
+.custom-selection-input {
+  border: 2px solid #e2e8f0;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--primary-color);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.custom-selection-input:focus {
+  border-color: var(--primary-color);
+}
+
+.custom-selection-btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+  transition: all 0.2s;
+}
+
+.custom-selection-btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(244, 63, 94, 0.4);
+}
